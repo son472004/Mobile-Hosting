@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống Tra cứu & Thử thách Công nghệ Web</title>
+    <style>
+        :root {
+            --primary-green: #16a34a;
+            --primary-blue: #2563eb;
+            --purple-qa: #7c3aed;
+            --bg-body: #f8fafc; /* Nền xám nhạt dịu mắt */
+            --bg-card: #ffffff; /* Nền trắng tinh cho các khối nội dung */
+            --border-color: #e2e8f0;
+            --text-main: #0f172a; /* Chữ màu slate tối siêu sắc nét */
+            --text-muted: #475569;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            padding: 24px;
+            line-height: 1.6;
+        }
+
+        /* --- THIẾT KẾ LẠI HEADER PHÔNG TRẮNG HIỆN ĐẠI --- */
+        .main-header {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            padding: 30px 40px;
+            border-radius: 12px;
+            max-width: 1400px;
+            margin: 0 auto 25px auto;
+            border: 1px solid var(--border-color);
+            border-top: 5px solid var(--primary-blue); /* Điểm nhấn đường viền xanh phía trên */
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+        }
+
+        .header-content h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #1e3a8a;
+        }
+
+        .header-content p {
+            margin: 8px 0 0 0;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        /* Bố cục hàng phía trên (3 Cột) */
+        .top-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 24px;
+            max-width: 1400px;
+            margin: 0 auto 30px auto;
+        }
+
+        @media (max-width: 1024px) {
+            .top-grid { grid-template-columns: 1fr; }
+        }
+
+        /* --- THIẾT KẾ LẠI CARD SẠCH SẼ --- */
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02), 0 2px 4px -1px rgba(0,0,0,0.02);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-header {
+            padding: 18px 20px;
+            font-size: 18px;
+            font-weight: 700;
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+        }
+        /* Tạo điểm nhấn bằng text màu và border top */
+        .card-header.border-green { border-top: 4px solid var(--primary-green); color: var(--primary-green); }
+        .card-header.border-blue { border-top: 4px solid var(--primary-blue); color: var(--primary-blue); }
+        .card-header.border-purple { border-top: 4px solid var(--purple-qa); color: var(--purple-qa); }
+
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            font-size: 14px;
+            color: #334155;
+        }
+
+        .highlight-box {
+            background-color: #fffbeb; /* Nền vàng nhạt */
+            border-left: 4px solid #f59e0b;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            color: #78350f;
+        }
+
+        .sub-section-title {
+            margin: 20px 0 10px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        ul { padding-left: 18px; margin: 0; }
+        li { margin-bottom: 12px; line-height: 1.6; }
+        li strong { color: var(--text-main); }
+
+        /* Style cho Form đặt câu hỏi */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; color: var(--text-main); }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 11px; border: 1px solid var(--border-color);
+            border-radius: 6px; box-sizing: border-box; font-family: inherit; font-size: 14px;
+            background-color: #f8fafc;
+            color: var(--text-main);
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--purple-qa);
+            background-color: #ffffff;
+        }
+        .submit-btn {
+            width: 100%; background-color: var(--purple-qa); color: white; border: none;
+            padding: 13px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: 0.2s;
+            font-size: 14px;
+        }
+        .submit-btn:hover { opacity: 0.9; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2); }
+
+        /* Phần Câu hỏi Cộng đồng */
+        .qa-section {
+            max-width: 1400px;
+            margin: 0 auto 35px auto;
+        }
+        .qa-section h2 {
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .qa-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 24px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+
+        .qa-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 18px 0;
+        }
+        .qa-item:last-child { border-bottom: none; }
+
+        .qa-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        .qa-title-text {
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 16px;
+        }
+        .qa-icon {
+            background-color: #eff6ff;
+            color: var(--primary-blue);
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .qa-body {
+            display: none;
+            margin-top: 15px;
+            padding: 15px 18px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            color: #475569;
+            font-size: 14.5px;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .qa-item.open .qa-body { display: block; }
+        .qa-item.open .qa-icon { transform: rotate(45deg); background-color: #fee2e2; color: #ef4444; }
+
+
+        /* =======================================================
+           --- [CẢI TIẾN] SANG PHÔNG TRẮNG CHO KHU MINI GAME --- 
+           ======================================================= */
+        .game-section {
+            background-color: var(--bg-card); /* Chuyển từ Đen sang Trắng */
+            color: var(--text-main);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 1400px;
+            margin: 40px auto 20px auto;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            box-sizing: border-box;
+        }
+
+        .game-badge-top {
+            display: inline-block;
+            background-color: #fef3c7;
+            color: #d97706;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .game-title-container {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .game-title-container h2 {
+            margin: 5px 0;
+            font-size: 26px;
+            font-weight: 800;
+            color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .game-title-container p {
+            margin: 6px 0 0 0;
+            color: var(--text-muted);
+            font-size: 14.5px;
+        }
+
+        /* Khối câu hỏi trắc nghiệm (Nền xám siêu nhẹ sạch sẽ) */
+        .quiz-card {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .quiz-tag {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        .tag-orange { background-color: #ffedd5; color: #c2410c; }
+        .tag-teal { background-color: #ccfbf1; color: #0f766e; }
+
+        .quiz-question {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .quiz-question code {
+            background-color: #f1f5f9;
+            color: #dc2626;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+        }
+
+        /* Lưới đáp án */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Nút lựa chọn ở chế độ phông trắng */
+        .option-btn {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 15px 20px;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            font-weight: 500;
+        }
+
+        .option-btn:hover {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+            color: var(--text-main);
+        }
+
+        /* --- TRẠNG THÁI ĐÚNG / SAI KHI CLICK (LIGHT MODE) --- */
+        .option-btn.correct-ans {
+            background-color: #d1fae5 !important; /* Xanh lá nhạt dịu mắt */
+            border-color: #10b981 !important;
+            color: #065f46 !important;
+            font-weight: 700;
+        }
+
+        .option-btn.wrong-ans {
+            background-color: #fee2e2 !important; /* Đỏ nhạt nhã nhặn */
+            border-color: #f87171 !important;
+            color: #991b1b !important;
+        }
+
+        /* Lời giải thích */
+        .explain-box {
+            display: none;
+            margin-top: 18px;
+            padding: 15px 20px;
+            background-color: #ffffff;
+            border-left: 4px solid #10b981;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+            color: #475569;
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <h1><span>🚀</span> Web Technology Knowledge Base</h1>
+            <p>Hệ thống tra cứu thông tin lộ trình phát triển Mobile Frontend, Quản lý mã nguồn (VCS) và Không gian hỏi đáp công nghệ</p>
+        </div>
+    </header>
+
+    <div class="top-grid">
+        
+        <div class="card">
+            <div class="card-header border-green">Framework di động</div>
+            <div class="card-body">
+                <p style="margin-top: 0; color: var(--text-muted);">Đây là các bộ khung (framework) cho phép lập trình viên sử dụng ngôn ngữ lập trình web để xây dựng ứng dụng chạy trên thiết bị di động (iOS & Android).</p>
+                
+                <div class="highlight-box">
+                    ⚡ <strong>Tối ưu hóa Mobile:</strong> Giúp chuyển đổi mã nguồn giao diện web thành giao diện ứng dụng di động nguyên bản (Native) hoặc dạng lai (Hybrid), giúp tiết kiệm thời gian viết code riêng cho từng hệ điều hành.
+                </div>
+                
+                <div class="sub-section-title">Các công nghệ nổi bật trong sơ đồ:</div>
+                <ul>
+                    <li><strong>React Native:</strong> Do Facebook phát triển, sử dụng ngôn ngữ <em>JavaScript/TypeScript</em>. Giúp build ứng dụng có hiệu năng cao gần như app thuần chủng, tận dụng lại tư duy logic từ React Web sang Mobile rất mượt mà.</li>
+                    <li><strong>Flutter:</strong> Do Google phát triển, sử dụng ngôn ngữ <em>Dart</em>. Nổi tiếng với cơ chế tự vẽ giao diện (Skia/Impeller) giúp UI hiển thị cực mượt, đồng nhất tuyệt đối trên cả mọi kích thước màn hình Android và iOS.</li>
+                    <li><strong>Ionic:</strong> Sử dụng chính <em>HTML, CSS và JavaScript</em> kết hợp với Capacitor để bọc trang web thành một ứng dụng chạy trực tiếp trên điện thoại thông qua một trình duyệt ẩn (WebView), cực kỳ tối ưu tốc độ triển khai.</li>
+                </ul>
+
+                <div class="sub-section-title">💡 Tiêu chí lựa chọn phù hợp:</div>
+                <p style="color: var(--text-muted); margin: 0 0 5px 0;">Tùy thuộc vào hạ tầng nhân sự và tính chất dự án hiện tại:</p>
+                <ul>
+                    <li>Chọn <strong>React Native</strong> nếu đội ngũ đã cứng làm Web với React, cần phát triển nhanh sản phẩm có tương tác phức tạp.</li>
+                    <li>Chọn <strong>Flutter</strong> khi dự án đòi hỏi giao diện tùy biến đặc thù, hiệu ứng animation nặng và cần sự đồng bộ tuyệt đối.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header border-blue">VCS Hosting (Version Control)</div>
+            <div class="card-body">
+                <p style="margin-top: 0; color: var(--text-muted);">VCS Hosting là các dịch vụ lưu trữ trực tuyến dựa trên hệ thống quản lý phiên bản Git. Chúng hoạt động như một "đám mây" bảo lưu toàn bộ lịch sử thay đổi code của bạn.</p>
+                
+                <div class="highlight-box">
+                    ⚡ <strong>Vai trò cốt lõi:</strong> Giúp lập trình viên lưu trữ code an toàn, quay lại các phiên bản code cũ khi bị lỗi, và là môi trường bắt buộc để nhiều người có thể cùng code chung một dự án mà không bị đè tệp tin của nhau.
+                </div>
+                
+                <div class="sub-section-title">Các nền tảng phổ biến trong sơ đồ:</div>
+                <ul>
+                    <li><strong>GitHub:</strong> Nền tảng lưu trữ mã nguồn lớn nhất thế giới, sở hữu hệ sinh thái cộng đồng khổng lồ, tích hợp sẵn các công cụ tự động hóa CI/CD thông qua <em>GitHub Actions</em> và AI hỗ trợ viết code (Copilot).</li>
+                    <li><strong>GitLab:</strong> Sự lựa chọn hàng đầu cho các doanh nghiệp nhờ hệ thống quản lý CI/CD khép kín cực kỳ mạnh mẽ. Cho phép triển khai giải pháp tự lưu trữ (Self-hosted) trên máy chủ nội bộ giúp bảo mật mã nguồn tuyệt đối.</li>
+                    <li><strong>BitBucket:</strong> Do tập đoàn Atlassian quản lý, liên kết cực kỳ sâu sắc với công cụ quản lý tiến độ dự án <em>Jira</em> và <em>Confluence</em>, giúp quản lý phân quyền các nhánh code (branch permission) chặt chẽ trong dự án lớn.</li>
+                </ul>
+
+                <div class="sub-section-title">🛠️ Quy trình làm việc cơ bản với Git:</div>
+                <p style="color: var(--text-muted); margin: 0 0 5px 0;">3 bước phối hợp mã nguồn tiêu chuẩn hàng ngày:</p>
+                <ul>
+                    <li><strong>Pull code mới:</strong> Luôn cập nhật code mới nhất từ nhánh chung về máy cá nhân trước khi làm.</li>
+                    <li><strong>Tạo nhánh (Branch):</strong> Làm tính năng mới trên một nhánh riêng để không ảnh hưởng đến code đang chạy ổn định.</li>
+                    <li><strong>Commit & Push:</strong> Đóng gói các thay đổi kèm ghi chú rõ ràng và đẩy lên cloud.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header border-purple">✍️ Đặt câu hỏi mới</div>
+            <div class="card-body">
+                <form id="qaForm">
+                    <div class="form-group">
+                        <label>Câu hỏi của bạn là gì?</label>
+                        <input type="text" id="qInput" placeholder="Ví dụ: SQL Server có cần dùng Git không?" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nội dung câu trả lời / Chi tiết giải thích</label>
+                        <textarea id="aInput" rows="8" placeholder="Nhập câu trả lời hoặc phân tích chi tiết tại đây..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">🚀 Gửi câu hỏi lên danh sách</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="qa-section">
+        <h2>💬 Câu hỏi Cộng đồng</h2>
+        <div class="qa-container" id="qaListContainer">
+            <div class="qa-item">
+                <div class="qa-header" onclick="toggleQA(this)">
+                    <span class="qa-title-text">Một Database Developer có cần học Git/VCS không?</span>
+                    <span class="qa-icon">+</span>
+                </div>
+                <div class="qa-body">
+                    Rất cần! Git giúp bạn quản lý các phiên bản của file lưu cấu trúc bảng, các đoạn script Stored Procedure, Function hoặc Trigger, tránh việc đồng nghiệp vô tình ghi đè làm mất code SQL của bạn khi cùng làm việc trên một hệ thống cơ sở dữ liệu.
+                </div>
+            </div>
+            <div class="qa-item">
+                <div class="qa-header" onclick="toggleQA(this)">
+                    <span class="qa-title-text">Nên chọn React Native hay Flutter để bắt đầu?</span>
+                    <span class="qa-icon">+</span>
+                </div>
+                <div class="qa-body">
+                    Nếu bạn đã có nền tảng vững về JavaScript/React từ làm Web, React Native sẽ dễ tiếp cận hơn. Nếu bạn muốn giao diện mượt mà, nhiều hiệu ứng phức tạp và đồng nhất không phụ thuộc vào hệ điều hành, Flutter (Dart) là lựa chọn mạnh mẽ.
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <section class="game-section">
+        <div class="game-title-container">
+            <!-- <div class="game-badge-top">Trạm kiểm tra năng lực</div> -->
+            <h2> Test năng lực </h2>
+            <p>Trả lời trọn vẹn các câu đố thực chiến dưới đây để đánh giá độ am hiểu của bạn về Framework di động và Git!</p>
+        </div>
+
+        <div class="quiz-card">
+            <div class="quiz-tag">Câu hỏi 1: Framework</div>
+            <div class="quiz-question">
+                Công nghệ Mobile Frontend nào nổi tiếng với cơ chế tự vẽ giao diện (Skia/Impeller) giúp UI đạt độ mượt mà và đồng nhất tuyệt đối trên cả <code>Android</code> và <code>iOS</code> mà không phụ thuộc vào thành phần gốc của hệ điều hành?
+            </div>
+            <div class="options-grid">
+                <button class="option-btn" onclick="checkAnswer(this, false, 'q1')">A. React Native</button>
+                <button class="option-btn" onclick="checkAnswer(this, true, 'q1')">B. Flutter (Chính xác vì Flutter tự vẽ UI bằng engine riêng)</button>
+                <button class="option-btn" onclick="checkAnswer(this, false, 'q1')">C. Ionic</button>
+                <button class="option-btn" onclick="checkAnswer(this, false, 'q1')">D. Cordova</button>
+            </div>
+            <div class="explain-box" id="explain-q1">
+                <strong>💡 Giải thích chi tiết:</strong> Flutter sử dụng ngôn ngữ Dart và sở hữu bộ công cụ render riêng biệt (Skia hoặc Impeller trên các phiên bản mới), giúp vẽ trực tiếp các widget lên màn hình thay vì phải bắc cầu qua các UI component gốc của hệ điều hành như React Native.
+            </div>
+        </div>
+
+        <div class="quiz-card">
+            <div class="quiz-tag tag-orange">Câu hỏi 2: VCS Hosting</div>
+            <div class="quiz-question">
+                Nếu một doanh nghiệp lớn yêu cầu bảo mật mã nguồn tối đa và bắt buộc phải thiết lập hệ thống máy chủ lưu trữ riêng tại nội bộ cơ quan <code>(Self-hosted)</code> đi kèm quy trình CI/CD khép kín mạnh mẽ, họ thường ưu tiên chọn nền tảng nào?
+            </div>
+            <div class="options-grid">
+                <button class="option-btn" onclick="checkAnswer(this, false, 'q2')">A. GitHub Public</button>
+                <button class="option-btn" onclick="checkAnswer(this, true, 'q2')">B. GitLab (Chính xác vì khả năng tự cài đặt nội bộ hoàn hảo)</button>
+                <button class="option-btn" onclick="checkAnswer(this, false, 'q2')">C. BitBucket Cloud</button>
+                <button class="option-btn" onclick="checkAnswer(this, false, 'q2')">D. GitKraken</button>
+            </div>
+            <div class="explain-box" id="explain-q2">
+                <strong>💡 Giải thích chi tiết:</strong> GitLab nổi tiếng nhất thị trường nhờ cung cấp phiên bản Community/Enterprise Edition cho phép doanh nghiệp tự tải về cài đặt (Self-hosted) hoàn toàn trên server nội bộ của mình, tích hợp sẵn hạ tầng GitLab CI cực mạnh để quản lý source code cục bộ.
+            </div>
+        </div>
+
+        <div class="quiz-card">
+            <div class="quiz-tag tag-teal">Câu hỏi 3: Git Process</div>
+            <div class="quiz-question">
+                Theo quy trình làm việc tiêu chuẩn hàng ngày với Git, để tránh xung đột mã nguồn <code>(Conflict)</code> nghiêm trọng khi làm việc nhóm, lập trình viên nên thực hiện hành động nào trước tiên khi bắt đầu ngồi vào bàn làm việc?
+            </div>
+            <div class="options-grid">
+                <button class="option-btn" onclick="checkAnswer(this, false, 'q3')">A. Viết code tính năng và Commit ngay</button>
+                <button class="option-btn" onclick="checkAnswer(this, false, 'q3')">B. Force Push nhánh cá nhân lên Cloud</button>
+                <button class="option-btn" onclick="checkAnswer(this, true, 'q3')">C. Pull code mới nhất từ nhánh chung về máy cá nhân</button>
+                <button class="option-btn" onclick="checkAnswer(this, false, 'q3')">D. Tạo một repository mới từ đầu</button>
+            </div>
+            <div class="explain-box" id="explain-q3">
+                <strong>💡 Giải thích chi tiết:</strong> Luôn luôn thực hiện lệnh Pull (hoặc Fetch & Merge) trước khi viết code mới để đảm bảo máy local của bạn cập nhật đầy đủ các sửa đổi mà đồng nghiệp đã đẩy lên trước đó, hạn chế tối đa việc hai người cùng sửa một dòng code gây lỗi conflict.
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Hàm đóng/mở câu hỏi khi click tiêu đề
+        function toggleQA(element) {
+            const qaItem = element.parentElement;
+            qaItem.classList.toggle('open');
+        }
+
+        // Hàm xử lý nhận form đặt câu hỏi mới
+        document.getElementById('qaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const titleValue = document.getElementById('qInput').value.trim();
+            const bodyValue = document.getElementById('aInput').value.trim();
+
+            const newItem = document.createElement('div');
+            newItem.className = 'qa-item';
+            newItem.innerHTML = `
+                <div class="qa-header" onclick="toggleQA(this)">
+                    <span class="qa-title-text">${titleValue}</span>
+                    <span class="qa-icon">+</span>
+                </div>
+                <div class="qa-body">${bodyValue}</div>
+            `;
+
+            const container = document.getElementById('qaListContainer');
+            container.insertBefore(newItem, container.firstChild);
+
+            document.getElementById('qaForm').reset();
+            alert('Đã thêm câu hỏi mới thành công!');
+        });
+
+        // HÀM XỬ LÝ CLICK ĐÁP ÁN MINI GAME (Đã tối ưu màu sắc cho Light Mode)
+        function checkAnswer(button, isCorrect, quizId) {
+            const card = button.parentElement;
+            const buttons = card.querySelectorAll('.option-btn');
+            
+            buttons.forEach(btn => {
+                btn.style.pointerEvents = 'none'; // Khóa click sau khi đã chọn
+                if (btn === button) {
+                    if (isCorrect) {
+                        btn.classList.add('correct-ans');
+                    } else {
+                        btn.classList.add('wrong-ans');
+                    }
+                }
+            });
+
+            // Hiển thị khối lời giải thích
+            const explainBox = document.getElementById('explain-' + quizId);
+            if (explainBox) {
+                explainBox.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
